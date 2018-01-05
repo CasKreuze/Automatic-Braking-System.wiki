@@ -143,9 +143,9 @@ int main(void)
 
 	UBRR0H	=	(UBRR_VALUE >> 8);				//Setting the Baudrate register high value
 	UBRR0L	=	UBRR_VALUE;					//Setting the Baudrate register low value
-	UCSR0A	|=	(1<<U2X0);					//Setting the data sample to double speed to make Baudrate error less
-	UCSR0C	|=	(1<<UCSZ01) | (1<<UCSZ00);			//Initializing UART, setting frame to 8 data bits
-	UCSR0B	|=	(1<<RXCIE0) | (1<<TXEN0) | (1<<RXEN0);		//Setting receiver interrupt enable, transmitter enable and receiver enable... Transmitter for debugging purposes
+	UCSR0A	|=	(1 << U2X0);					//Setting the data sample to double speed to make Baudrate error less
+	UCSR0C	|=	(1 << UCSZ01) | (1 << UCSZ00);			//Initializing UART, setting frame to 8 data bits
+	UCSR0B	|=	(1 << RXCIE0) | (1 << TXEN0) | (1 << RXEN0);		//Setting receiver interrupt enable, transmitter enable and receiver enable... Transmitter for debugging purposes
 		
  	PCICR	|=	(1 << PCIE1);					//Set Pin change interrupt for group PCINT0 to PCINT7
  	PCMSK1	|=	(1 << PCINT12);					//Set Pin change interrupt for only PCINT0 (PB0) This is pin 8 on the Arduino Uno
@@ -160,6 +160,7 @@ int main(void)
 	while (1)
 	{
 		StateCheck();
+
 // 		if (i > 1000)
 // 		{
 // 			UART_Transmit(DangerLevel);			//Send to laptop for debugging purposes
